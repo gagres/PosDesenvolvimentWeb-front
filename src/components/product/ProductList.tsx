@@ -7,6 +7,11 @@ export default function ProductImage({ products }: { products: Product[] }) {
             {products.map(product => (
                 <ProductComponent key={product.id} product={product} />
             ))}
+            {products.length === 0 && (
+                <div className="no-products">
+                    <p>No products found.</p>
+                </div>
+            )}
         </section>
     )
 }
