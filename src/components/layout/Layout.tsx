@@ -1,9 +1,20 @@
-import { Outlet } from "react-router";
+import { Link, Outlet } from "react-router";
 
 export default function Layout() {
     return (
-        <div className="layout">
-            <Outlet />
-        </div>
+        <section className="layout">
+            <header>
+                <h1>Product Management</h1>
+            </header>
+            <nav>
+                <ul>
+                    <li><Link to="/">Produtos</Link></li>
+                    <li><Link to="/products/create">Criar Produto</Link></li>
+                </ul>
+            </nav>
+            <main>
+                <Outlet />
+            </main>
+        </section>
     );
 }
