@@ -10,16 +10,17 @@ const router = createBrowserRouter([
   {
     path: '/',
     Component: Layout,
+    loader: productsLoader,
+    id: "products",
+    action: createProductAction,
     children: [
       {
         index: true,
-        loader: productsLoader,
         Component: ProductListPage,
       },
       {
         path: 'products/create',
         Component: ProductCreate,
-        action: createProductAction
       }
     ]
   },

@@ -6,7 +6,7 @@ export default function ProductCreate() {
     return (
         <div>
             <h1>Create Product</h1>
-            <Form action="/products/create" method="post">
+            <Form action="/" method="post">
                 <div>
                     <label htmlFor="name">Nome:</label>
                     <input type="text" name="name" required />

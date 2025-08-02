@@ -7,6 +7,7 @@ export default function ProductSearch() {
     const [searchParams, setSearchParams] = useSearchParams();
     const [inputValue, setInputValue] = useState(searchParams.get('id') || '');
 
+    // timeout and dispatch no use effect to handle search input changes
     useEffect(() => {
         setInputValue(searchParams.get('id') || '');
     }, [searchParams]);

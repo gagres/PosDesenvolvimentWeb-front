@@ -1,10 +1,10 @@
 import ProductList from "../components/product/ProductList"
 import ProductSearch from "../components/product/ProductSearch";
-import { useLoaderData } from "react-router";
-import productsLoader from "../loaders/productsLoader";
+import { useRouteLoaderData } from "react-router";
+import Product from "../models/Product";
 
 export default function ProductListPage() {
-    const products = useLoaderData<typeof productsLoader>();
+    const products = useRouteLoaderData<Product[]>("products") ?? [];
 
     return (
         <>
