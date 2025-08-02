@@ -1,6 +1,15 @@
 import Product from "../models/Product";
 import data from '../data.json';
 
-export default async function productsLoader() {
-    return await data.map((item) => Product.fromObject(item))
+export default async function productsLoader({ request }: { request: Request }) {
+    const url = new URL(request.url);
+    const searchParams = url.searchParams;
+    const products = await Promise.all(data.map((item) => Product.fromObject(item)));
+
+    if (searchParams.has('id')) {
+        const id = searchParams.get('id') ?? '';
+        return products.filter(product => product.id.toString().includes(id));
+    }
+
+    return products;
 }

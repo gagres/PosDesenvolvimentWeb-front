@@ -1,23 +1,21 @@
-import { useMemo, useState } from "react";
+import { SetStateAction } from "react";
 import ProductList from "../components/product/ProductList"
 import ProductSearch from "../components/product/ProductSearch";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useSearchParams } from "react-router";
 import productsLoader from "../loaders/productsLoader";
 
 export default function ProductListPage() {
-    const [searchInput, setSearchInput] = useState<string>('');
+    const [_, setSearchParams] = useSearchParams();
     const products = useLoaderData<typeof productsLoader>();
 
-    const filteredProducts = useMemo(() => {
-        return products.filter(product =>
-            product.id.toString().includes(searchInput)
-        );
-    }, [products, searchInput]);
+    const setSearchInput = (input: SetStateAction<string>) => {
+        setSearchParams({ id: input.toString() });
+    }
 
     return (
         <>
-            <ProductSearch setSearchInput={setSearchInput} />  
-            <ProductList products={filteredProducts}/>
+            <ProductSearch setSearchInput={setSearchInput} />
+            <ProductList products={products} />
         </>
     )
 }
