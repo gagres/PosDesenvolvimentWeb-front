@@ -1,17 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import ProductList from "../components/product/ProductList"
 import ProductSearch from "../components/product/ProductSearch";
-import Product from "../models/Product";
-
-import data from './data.json';
+import { useLoaderData } from "react-router";
+import productsLoader from "../loaders/productsLoader";
 
 export default function ProductListPage() {
     const [searchInput, setSearchInput] = useState<string>('');
-    const [products, setProducts] = useState<Product[]>([]);
-
-    useEffect(() => {
-        setProducts(data.map((item) => Product.fromObject(item)));
-    }, [])
+    const products = useLoaderData<typeof productsLoader>();
 
     const filteredProducts = useMemo(() => {
         return products.filter(product =>
