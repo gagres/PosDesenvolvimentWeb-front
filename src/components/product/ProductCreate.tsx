@@ -1,26 +1,12 @@
-import { Link, useNavigate } from "react-router";
-import Product from "../../models/Product";
-import { addProduct } from "../../loaders/productsLoader";
+import { Form, Link } from "react-router";
 
 export default function ProductCreate() {
-    const navigate = useNavigate();
-
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        
-        const formData = new FormData(event.currentTarget);
-        const productData = Object.fromEntries(formData);
-        const product = Product.fromObject(productData);
-
-        addProduct(product);
-        
-        navigate('/'); // Redirect to the product list after submission
-    };
+    const categories = ["Celulares e Smartphones"];
 
     return (
         <div>
             <h1>Create Product</h1>
-            <form method="post" onSubmit={handleSubmit}>
+            <Form action="/products/create" method="post">
                 <div>
                     <label htmlFor="name">Nome:</label>
                     <input type="text" name="name" required />
@@ -35,11 +21,15 @@ export default function ProductCreate() {
                 </div>
                 <div>
                     <label htmlFor="category">Categoria:</label>
-                    <input type="text" name="category" required />
+                    <select name="category" required>
+                        {categories.map((category) => (
+                            <option key={category} value={category}>{category}</option>
+                        ))}
+                    </select>
                 </div>
                 <button type="submit">Adicionar Produto</button>
                 <Link to="/"><button type="button" style={{ marginLeft: '8px' }}>Cancelar</button></Link>
-            </form>
+            </Form>
         </div>
     );
 }
