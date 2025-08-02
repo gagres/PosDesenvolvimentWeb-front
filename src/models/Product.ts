@@ -14,7 +14,7 @@ export default class Product {
             obj.name,
             obj.category,
             obj.description,
-            obj.price,
+            Number(obj.price),
             obj.pictureUrl
         );
     }
