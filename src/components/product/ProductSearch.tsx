@@ -1,27 +1,39 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './ProductSearch.css';
+import { useSearchParams } from 'react-router';
 
-export default function ProductSearch({ setSearchInput }: { setSearchInput: React.Dispatch<React.SetStateAction<string>> }) {
+export default function ProductSearch() {
     let [searchTimeout, setSearchTimeout] = useState<NodeJS.Timeout | null>(null);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [inputValue, setInputValue] = useState(searchParams.get('id') || '');
+
+    useEffect(() => {
+        setInputValue(searchParams.get('id') || '');
+    }, [searchParams]);
+
     const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const value = event.target.value;
+        setInputValue(value);
+
         if (searchTimeout) {
             clearTimeout(searchTimeout);
         }
         setSearchTimeout(
-                setTimeout(() => {
-                setSearchInput(event.target.value);
+            setTimeout(() => {
+                setSearchParams({ id: value });
             }, 300)
         );
-    }
+    };
 
     return (
         <div className="search-container">
             <input 
                 type="text" 
                 className="search-input"
+                value={inputValue}
                 onChange={handleSearch} 
-                placeholder="Search products..." 
+                placeholder="Search products..."
             />
         </div>
-    )
+    );
 }
