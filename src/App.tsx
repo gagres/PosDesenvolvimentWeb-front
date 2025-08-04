@@ -2,7 +2,7 @@ import './App.css'
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import ProductListPage from './pages/ProductListPage';
 import productsLoader from './loaders/productsLoader';
-import ProductCreate from './components/product/ProductCreate';
+import ProductCreate from './pages/ProductCreate';
 import Layout from './components/layout/Layout';
 import createProductAction from './actions/createProduct';
 
