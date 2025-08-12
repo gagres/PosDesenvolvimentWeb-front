@@ -11,7 +11,7 @@ export default function ProductComponent({ product }: { product: Product }) {
             <section className="card-info">
                 <h2>({product.id}) {product.name}</h2>
                 <p>{product.category}</p>
-                <p>R$ {product.price.toFixed(2)}</p>
+                <p>R$ {Number(product.price).toFixed(2)}</p>
                 <ProductActions />
             </section>
         </div>

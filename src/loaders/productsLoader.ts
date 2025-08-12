@@ -1,5 +1,6 @@
 import Product from "../models/Product";
 import data from '../data.json';
+import axios from "axios";
 
 export function addProduct(product: Product) {
     const lastId = data[data.length - 1]?.id;
@@ -9,12 +10,17 @@ export function addProduct(product: Product) {
 export default async function productsLoader({ request }: { request: Request }) {
     const url = new URL(request.url);
     const searchParams = url.searchParams;
-    const products = await Promise.all(data.map((item) => Product.fromObject(item)));
+    const params: Record<string, string> = {};
 
     if (searchParams.has('id')) {
-        const id = searchParams.get('id') ?? '';
-        return products.filter(product => product.id.toString().includes(id));
+        params.id = searchParams.get('id') ?? '';
     }
 
-    return products;
+    try {
+        const response = await axios.get('http://localhost:3000/products', { params });
+        return response.data.map((item: any) => Product.fromObject(item));
+    } catch (error) {
+        console.log('Error loading products:', error);
+        return [];
+    }
 }
