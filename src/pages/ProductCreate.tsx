@@ -27,6 +27,10 @@ export default function ProductCreate() {
                         ))}
                     </select>
                 </div>
+                <div>
+                    <label htmlFor="pictureUrl">URL da imagem:</label>
+                    <input type="text" name="pictureUrl" required />
+                </div>
                 <button type="submit">Adicionar Produto</button>
                 <Link to="/"><button type="button" style={{ marginLeft: '8px' }}>Cancelar</button></Link>
             </Form>
