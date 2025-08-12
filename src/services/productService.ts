@@ -1,0 +1,22 @@
+import axios from "axios";
+import Product from "../models/Product";
+
+/**
+ * Adds a new product.
+ */
+export async function addProduct(product: Product): Promise<Product> {
+    const response = await axios.post('http://localhost:3000/products', product);
+    return Product.fromObject(response.data);
+}
+
+/**
+ * Fetches products with optional parameters.
+ * 
+ * @param params - Optional parameters to filter products.
+ */
+export async function getProducts(params: Record<string, string> = {}): Promise<Product[]> {
+    const response = await axios.get('http://localhost:3000/products', { params });
+    return response.data.map((item: any) => Product.fromObject(item));
+}
+
+export default { addProduct, getProducts }

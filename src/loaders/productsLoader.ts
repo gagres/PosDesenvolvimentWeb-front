@@ -1,9 +1,4 @@
-import Product from "../models/Product";
-import axios from "axios";
-
-export async function addProduct(product: Product) {
-    await axios.post('http://localhost:3000/products', product);
-}
+import productService from "../services/productService";
 
 export default async function productsLoader({ request }: { request: Request }) {
     const url = new URL(request.url);
@@ -15,8 +10,7 @@ export default async function productsLoader({ request }: { request: Request }) 
     }
 
     try {
-        const response = await axios.get('http://localhost:3000/products', { params });
-        return response.data.map((item: any) => Product.fromObject(item));
+        return await productService.getProducts(params);
     } catch (error) {
         console.log('Error loading products:', error);
         return [];

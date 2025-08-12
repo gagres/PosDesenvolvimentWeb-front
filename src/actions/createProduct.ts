@@ -1,6 +1,6 @@
 import { redirect } from "react-router";
-import { addProduct } from "../loaders/productsLoader";
 import Product from "../models/Product";
+import { addProduct } from "../services/productService";
 
 export default async function createProductAction({ request }: { request: Request }) {
     const formData = await request.formData();
