@@ -1,10 +1,8 @@
 import Product from "../models/Product";
-import data from '../data.json';
 import axios from "axios";
 
-export function addProduct(product: Product) {
-    const lastId = data[data.length - 1]?.id;
-    data.push({ ...product, id: lastId ? lastId + 1 : 1 });
+export async function addProduct(product: Product) {
+    await axios.post('http://localhost:3000/products', product);
 }
 
 export default async function productsLoader({ request }: { request: Request }) {

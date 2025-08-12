@@ -7,7 +7,10 @@ export default async function createProductAction({ request }: { request: Reques
     const productData = Object.fromEntries(formData);
     const product = Product.fromObject(productData);
 
-    addProduct(product);
-
-    return redirect('/'); // Redirect to the product list after creating a product
+    try {
+        await addProduct(product);
+        return redirect('/'); // Redirect to the product list after creating a product
+    } catch (error) {
+        console.error('Error adding product:', error);
+    }
 };
