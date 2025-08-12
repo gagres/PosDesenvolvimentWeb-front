@@ -29,11 +29,11 @@ export default function ProductSearch() {
     return (
         <div className="search-container">
             <input 
-                type="text" 
+                type="number" 
                 className="search-input"
                 value={inputValue}
                 onChange={handleSearch} 
-                placeholder="Search products..."
+                placeholder="Search products by code..."
             />
         </div>
     );
