@@ -4,7 +4,9 @@ import ProductListPage from './pages/ProductListPage';
 import productsLoader from './loaders/productsLoader';
 import ProductCreate from './pages/ProductCreate';
 import Layout from './components/layout/Layout';
-import createProductAction from './actions/createProduct';
+import storeProductAction from './actions/storeProductAction';
+import productLoader from './loaders/productLoader';
+import ProductEdit from './pages/ProductEdit';
 
 const router = createBrowserRouter([
   {
@@ -12,7 +14,7 @@ const router = createBrowserRouter([
     Component: Layout,
     loader: productsLoader,
     id: "products",
-    action: createProductAction,
+    action: storeProductAction,
     children: [
       {
         index: true,
@@ -21,6 +23,12 @@ const router = createBrowserRouter([
       {
         path: 'products/create',
         Component: ProductCreate,
+        loader: productsLoader,
+      },
+      {
+        path: 'products/:id',
+        Component: ProductEdit,
+        loader: productLoader,
       }
     ]
   },

@@ -12,7 +12,7 @@ export default function ProductComponent({ product }: { product: Product }) {
                 <h2>({product.id}) {product.name}</h2>
                 <p>{product.category}</p>
                 <p>R$ {product.price.toFixed(2)}</p>
-                <ProductActions />
+                <ProductActions productId={product.id} />
             </section>
         </div>
     )

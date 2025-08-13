@@ -10,6 +10,14 @@ export async function addProduct(product: Product): Promise<Product> {
 }
 
 /**
+ * Updates an existing product.
+ */
+export async function updateProduct(product: Product): Promise<Product> {
+    const response = await axios.put(`http://localhost:3000/products/${product.id}`, product);
+    return Product.fromObject(response.data);
+}
+
+/**
  * Fetches products with optional parameters.
  * 
  * @param params - Optional parameters to filter products.
@@ -19,4 +27,12 @@ export async function getProducts(params: Record<string, string> = {}): Promise<
     return response.data.map((item: any) => Product.fromObject(item));
 }
 
-export default { addProduct, getProducts }
+/**
+ * Fetches a product by its ID.
+ */
+export async function getProductById(id: string): Promise<Product | null> {
+    const response = await axios.get(`http://localhost:3000/products/${id}`);
+    return response.data ? Product.fromObject(response.data) : null;
+}
+
+export default { addProduct, getProducts, getProductById }
