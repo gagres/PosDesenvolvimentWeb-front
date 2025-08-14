@@ -1,15 +1,23 @@
-import { Link } from "react-router";
+import { Form, Link, redirect } from "react-router";
+import { deleteProduct } from "../../services/productService";
 
 // pass product
 export default function ProductActions({ productId }: { productId: number }) {
-    const handleDelete = () => alert("Delete action triggered");
+    const handleDelete = async () => {
+        await deleteProduct(productId);
+        redirect('/'); // Redirect to the product list after deletion
+    }
 
     return (
         <div className="actions">
             <Link to={`products/${productId}`}>
                 <button id="edit" className="btn btn-primary">Editar</button>
             </Link>
-            <button id="delete" className="btn btn-danger" onClick={handleDelete}>Excluir</button>
+            <Form method="post" action="/">
+                <input type="hidden" name="actionType" value="delete" />
+                <input type="hidden" name="id" value={productId} />
+                <button id="delete" className="btn btn-danger" type="submit">Excluir</button>
+            </Form>
         </div>
     )
 }

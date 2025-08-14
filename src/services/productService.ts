@@ -18,6 +18,13 @@ export async function updateProduct(product: Product): Promise<Product> {
 }
 
 /**
+ * Deletes a product.
+ */
+export async function deleteProduct(id: number): Promise<void> {
+    await axios.delete(`http://localhost:3000/products/${id}`);
+}
+
+/**
  * Fetches products with optional parameters.
  * 
  * @param params - Optional parameters to filter products.
