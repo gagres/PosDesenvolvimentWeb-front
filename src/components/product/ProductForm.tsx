@@ -18,6 +18,7 @@ export default function ProductForm({ product }: ProductFormProps)
 
     return (
         <Form action="/" method={formData?.id ? "put" : "post"}>
+            <input type="hidden" name="actionType" value={formData?.id ? "update" : "create"} />
             <input style={{ display: 'none' }} type="number" name="id" value={formData?.id} onChange={handleChange} />
             <div>
                 <label htmlFor="name">Nome:</label>
@@ -43,7 +44,7 @@ export default function ProductForm({ product }: ProductFormProps)
                 <label htmlFor="pictureUrl">URL da imagem:</label>
                 <input type="text" name="pictureUrl" required value={formData?.pictureUrl} onChange={handleChange} />
             </div>
-            <button type="submit">Adicionar Produto</button>
+            <button type="submit">{formData?.id ? "Atualizar Produto" : "Adicionar Produto"}</button>
             <Link to="/"><button type="button" style={{ marginLeft: '8px' }}>Cancelar</button></Link>
         </Form>
     );
