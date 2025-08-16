@@ -77,7 +77,7 @@ describe('ProductService', () => {
     it('should update a product successfully', async () => {
       // Arrange
       const productToUpdate = new Product(1, 'Updated Product', 'Electronics', 'Updated description', 250, 'updated.jpg');
-      const updatedProductData = { id: 1, name: 'Updated Product', category: 'Electronics', description: 'Updated description', price: 250, pictureUrl: 'updated.jpg' };
+      const updatedProductData = { id: 1, name: 'Updated Product 2', category: 'Electronics', description: 'Updated description', price: 250, pictureUrl: 'updated.jpg' };
       
       mockedAxios.put.mockResolvedValueOnce({ data: updatedProductData });
 
@@ -87,7 +87,7 @@ describe('ProductService', () => {
       // Assert
       expect(mockedAxios.put).toHaveBeenCalledWith('http://localhost:3000/products/1', productToUpdate);
       expect(result).toBeInstanceOf(Product);
-      expect(result.name).toBe('Updated Product');
+      expect(result.name).toBe('Updated Product 2');
     });
   });
 
