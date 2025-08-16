@@ -23,7 +23,6 @@ const router = createBrowserRouter([
       {
         path: 'products/create',
         Component: ProductCreate,
-        loader: productsLoader,
       },
       {
         path: 'products/:id',
