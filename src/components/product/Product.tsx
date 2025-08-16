@@ -8,7 +8,7 @@ export default function ProductComponent({ product }: { product: Product }) {
     return (
         <div className="card">
             <ProductImage url={product.pictureUrl}/>
-            <section className="card-info">
+            <section className="card-info" data-testid="product-info">
                 <h2>({product.id}) {product.name}</h2>
                 <p>{product.category}</p>
                 <p>R$ {product.price.toFixed(2)}</p>
