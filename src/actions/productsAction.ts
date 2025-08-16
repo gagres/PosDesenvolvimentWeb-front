@@ -23,6 +23,6 @@ export default async function productsAction({ request }: { request: Request }) 
         }
         return redirect('/'); // Redirect to the product list after creating a product
     } catch (error) {
-        console.error('Error adding product:', error);
+        console.error(`Error on product action ${formData.get('actionType')}:`, error);
     }
 };
