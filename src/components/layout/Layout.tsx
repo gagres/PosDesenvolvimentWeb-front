@@ -25,6 +25,12 @@ export default function Layout() {
                             </span>
                             <span>Criar Produto</span>
                         </Link>
+                        <Link className="navbar-item" to="/products/csv-upload">
+                            <span className="icon">
+                                <i className="fas fa-file-csv"></i>
+                            </span>
+                            <span>Upload CSV</span>
+                        </Link>
                     </div>
                 </div>
             </nav>

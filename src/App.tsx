@@ -7,6 +7,7 @@ import Layout from './components/layout/Layout';
 import productsAction from './actions/productsAction';
 import productLoader from './loaders/productLoader';
 import ProductEdit from './pages/ProductEdit';
+import ProductCsvUpload from './pages/ProductCsvUpload';
 
 const router = createBrowserRouter([
   {
@@ -23,6 +24,10 @@ const router = createBrowserRouter([
       {
         path: 'products/create',
         Component: ProductCreate,
+      },
+      {
+        path: 'products/csv-upload',
+        Component: ProductCsvUpload,
       },
       {
         path: 'products/:id',

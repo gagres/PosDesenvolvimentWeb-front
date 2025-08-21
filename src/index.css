@@ -213,3 +213,35 @@ body {
     padding: 2rem 0;
     margin-bottom: 2rem;
 }
+
+/* CSV Upload specific styles */
+.file.is-hovered .file-cta {
+    background-color: #3273dc !important;
+    border-color: #3273dc !important;
+    color: white !important;
+}
+
+.products-editor .box {
+    margin-bottom: 1.5rem;
+}
+
+.products-editor .box:last-child {
+    margin-bottom: 0;
+}
+
+/* Enhanced label visibility for CSV forms */
+.products-editor .label {
+    color: #363636 !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+}
+
+/* Remove button styling */
+.products-editor .level-right .button.is-danger {
+    transition: all 0.2s ease;
+}
+
+.products-editor .level-right .button.is-danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
