@@ -1,11 +1,215 @@
+/* Import Bulma CSS Framework */
+@import 'bulma/css/bulma.min.css';
+
 html {
   font-size: 16px;
   box-sizing: border-box;
 }
 
 body {
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: 'BlinkMacSystemFont', -apple-system, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f4f4f4;
+    background-color: #fafafa;
+    line-height: 1.5;
+}
+
+/* Fix input visibility - override Bulma's default styles */
+.input, .textarea, .select select {
+    background-color: #ffffff !important;
+    color: #363636 !important;
+    border: 1px solid #dbdbdb !important;
+}
+
+.input:focus, .textarea:focus, .select select:focus {
+    background-color: #ffffff !important;
+    color: #363636 !important;
+    border-color: #3273dc !important;
+    box-shadow: 0 0 0 0.125em rgba(50, 115, 220, 0.25) !important;
+}
+
+.input::placeholder, .textarea::placeholder {
+    color: #b5b5b5 !important;
+}
+
+/* Custom overrides for better UX */
+.card {
+    transition: all 0.3s ease-in-out;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    background-color: #ffffff !important;
+    border: 1px solid #e8e8e8 !important;
+}
+
+.card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+    overflow: visible;
+    background-color: #fefefe !important;
+}
+
+/* Add subtle animation to hover state */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.03), rgba(118, 75, 162, 0.03));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+/* Make card content flexible to maintain equal heights */
+.card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem !important;
+    background-color: transparent !important;
+}
+
+.card-content .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-content .media {
+    margin-bottom: 1rem !important;
+}
+
+.card-footer {
+    background-color: #fafafa !important;
+    border-top: 1px solid #f0f0f0 !important;
+}
+
+.card-image {
+    background-color: #f8f9fa !important;
+}
+
+/* Text truncation with ellipsis */
+.product-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    transition: all 0.3s ease;
+}
+
+.product-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+    max-height: 4.2em; /* 3 lines * 1.4 line-height */
+    transition: all 0.3s ease;
+}
+
+/* Hover effects for showing full text */
+.card:hover .product-title {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.card:hover .product-description {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    -webkit-box-orient: unset;
+    overflow: visible;
+    text-overflow: clip;
+    max-height: none;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+/* Custom product grid spacing */
+.products-grid {
+    margin-top: 1.5rem;
+}
+
+/* CSS Grid Layout for Equal Width/Height Cards */
+.products-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+    justify-items: stretch;
+}
+
+.product-grid-item {
+    display: flex;
+    min-height: 450px; /* Ensures consistent minimum height */
+}
+
+.product-grid-item .card {
+    width: 100%;
+    flex: 1;
+}
+
+/* Responsive Grid Adjustments */
+@media screen and (max-width: 768px) {
+    .products-grid-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .product-grid-item {
+        min-height: 400px;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px) scale(1.01);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1023px) {
+    .products-grid-container {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.25rem;
+    }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1215px) {
+    .products-grid-container {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media screen and (min-width: 1216px) {
+    .products-grid-container {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.75rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+}
+
+/* Search container styling */
+.search-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 2rem 0;
+    margin-bottom: 2rem;
 }

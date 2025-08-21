@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import './ProductSearch.css';
 import { useSearchParams } from 'react-router';
 
 export default function ProductSearch() {
@@ -27,14 +26,37 @@ export default function ProductSearch() {
     };
 
     return (
-        <div className="search-container">
-            <input 
-                type="number" 
-                className="search-input"
-                value={inputValue}
-                onChange={handleSearch} 
-                placeholder="Search products by code..."
-            />
-        </div>
+        <section className="search-section">
+            <div className="container">
+                <div className="columns is-centered">
+                    <div className="column is-half">
+                        <div className="field has-addons">
+                            <div className="control has-icons-left is-expanded">
+                                <input 
+                                    type="number" 
+                                    className="input is-large is-rounded has-text-centered"
+                                    value={inputValue}
+                                    onChange={handleSearch} 
+                                    placeholder="Buscar produtos por código..."
+                                />
+                                <span className="icon is-left">
+                                    <i className="fas fa-search"></i>
+                                </span>
+                            </div>
+                            <div className="control">
+                                <button className="button is-large is-white">
+                                    <span className="icon">
+                                        <i className="fas fa-search"></i>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <p className="help has-text-white has-text-centered mt-3">
+                            Digite o código do produto para buscar
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
     );
 }

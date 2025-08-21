@@ -3,15 +3,36 @@ import { Form, Link } from "react-router";
 // pass product
 export default function ProductActions({ productId }: { productId: number }) {
     return (
-        <div className="actions">
-            <Link to={`products/${productId}`}>
-                <button id="edit" className="btn btn-primary">Editar</button>
+        <>
+            <Link className="card-footer-item" to={`products/${productId}`}>
+                <span className="icon-text">
+                    <span className="icon has-text-info">
+                        <i className="fas fa-edit"></i>
+                    </span>
+                    <span>Editar</span>
+                </span>
             </Link>
-            <Form method="post" action="/">
+            
+            <Form method="post" action="/" className="card-footer-item">
                 <input type="hidden" name="actionType" value="delete" />
                 <input type="hidden" name="id" value={productId} />
-                <button id="delete" className="btn btn-danger" type="submit">Excluir</button>
+                <button 
+                    type="submit" 
+                    className="button is-ghost is-fullwidth"
+                    onClick={(e) => {
+                        if (!window.confirm('Tem certeza que deseja excluir este produto?')) {
+                            e.preventDefault();
+                        }
+                    }}
+                >
+                    <span className="icon-text">
+                        <span className="icon has-text-danger">
+                            <i className="fas fa-trash"></i>
+                        </span>
+                        <span>Excluir</span>
+                    </span>
+                </button>
             </Form>
-        </div>
-    )
+        </>
+    );
 }
